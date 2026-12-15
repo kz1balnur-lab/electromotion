@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ElectroMotion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@700;800;900&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--bg:#07071a;--bg2:#0d0d26;--panel:#12122e;--line:#26265a;--violet:#7c5cff;--cyan:#22e4ff;--lime:#c6ff3d;--red:#ff4d6d;--blue:#3d7bff;--text:#e9ecff;--muted:#9aa0c8;--hd:"Montserrat Alternates","Montserrat",Arial,sans-serif}
+body{margin:0;font-family:"Montserrat",Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.5}
+a{color:inherit}
+.wrap{width:min(1160px,92%);margin:auto}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding-bottom:110px;background:
+ radial-gradient(circle at 80% 30%,#7c5cff40,transparent 35%),
+ radial-gradient(circle at 10% 90%,#22e4ff26,transparent 35%),var(--bg)}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(#000 40%,transparent)}
+nav{position:relative;display:flex;gap:30px;align-items:center;padding:24px 0}
+.logo{margin-right:auto;font-family:var(--hd);font-size:21px;font-weight:900;letter-spacing:.5px}
+.logo span{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{text-decoration:none;font-weight:700;color:var(--muted);transition:.2s}nav a:hover{color:var(--cyan)}
+nav .nav-btn{color:var(--bg);background:var(--lime);padding:10px 18px;border-radius:999px}nav .nav-btn:hover{color:var(--bg);box-shadow:0 0 25px #c6ff3d80}
+.hero-inner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:40px;padding-top:50px}
+.hero-text{max-width:620px}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid #22e4ff55;background:#22e4ff12;color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.5px}
+.tag:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{font-family:var(--hd);font-size:clamp(46px,7.2vw,92px);line-height:.95;margin:24px 0 14px;letter-spacing:-1px}
+h1 span{display:block;background:linear-gradient(90deg,var(--cyan),var(--violet) 60%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{font-size:22px;font-weight:700;color:#fff;margin:0 0 10px}
+.hero p{font-size:18px;color:var(--muted);margin:0 0 8px}
+.hero .lime{color:var(--lime);font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:16px 28px;background:linear-gradient(90deg,var(--violet),var(--cyan));color:#fff;text-decoration:none;border-radius:16px;font-weight:800;letter-spacing:.5px;box-shadow:0 10px 40px #7c5cff55;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 50px #22e4ff66}
+.btn.ghost{background:transparent;border:2px solid var(--line);box-shadow:none;margin-left:10px}
+
+/* Magnet art */
+.art{position:relative;width:420px;flex-shrink:0}
+.art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 0 30px #7c5cff55)}
+.field{fill:none;stroke-width:2;stroke-dasharray:6 10;animation:flow 1.6s linear infinite}
+.field.c1{stroke:var(--cyan)}.field.c2{stroke:var(--violet)}.field.c3{stroke:#22e4ff70}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.orbit{transform-origin:210px 180px;animation:spin 6s linear infinite}
+.orbit.r{animation-duration:9s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chip{position:absolute;display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:#12122ecc;border:1px solid var(--line);font-size:28px;backdrop-filter:blur(6px);animation:up 3s ease-in-out infinite}
+.chip.a{left:0;top:10px}.chip.b{right:0;top:40px;animation-delay:.6s}.chip.c{left:20px;bottom:10px;animation-delay:1.1s}.chip.d{right:30px;bottom:0;animation-delay:1.6s}
+@keyframes up{50%{transform:translateY(-12px)}}
+
+/* Formula marquee */
+.marquee{position:relative;z-index:2;overflow:hidden;background:var(--lime);color:var(--bg);transform:rotate(-1.5deg);margin-top:-40px;padding:14px 0;font-family:var(--hd);font-weight:800;font-size:18px}
+.marquee-track{display:flex;gap:50px;width:max-content;animation:slide 28s linear infinite}
+.marquee-track span{white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* Info cards */
+.cards{width:min(1120px,92%);margin:70px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{position:relative;padding:24px;border-radius:22px;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(135deg,var(--violet),transparent 60%,var(--cyan)) border-box;border:1.5px solid transparent;display:flex;gap:14px;align-items:center}
+.card .ico{width:54px;height:54px;flex-shrink:0;display:grid;place-items:center;border-radius:16px;background:#7c5cff22;font-size:28px}
+.card small{display:block;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1.5px}
+.card b{font-size:17px}
+
+/* Sections */
+.section{padding:100px 0}
+.heading{display:flex;gap:20px;align-items:flex-end;margin-bottom:40px}
+.num{font-family:var(--hd);font-size:72px;line-height:.8;font-weight:900;color:transparent;-webkit-text-stroke:1.5px #7c5cff90}
+.heading span{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2.5px}
+.heading h2{font-family:var(--hd);font-size:clamp(28px,4vw,42px);margin:6px 0 0;line-height:1.1}
+.goal{position:relative;overflow:hidden;padding:34px;border-radius:26px;background:linear-gradient(120deg,#7c5cff2e,#22e4ff14);border:1px solid #7c5cff55;display:flex;gap:24px;align-items:center}
+.goal:after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:2px dashed #22e4ff40;animation:spin 20s linear infinite}
+.goal-icon{width:82px;height:82px;flex-shrink:0;display:grid;place-items:center;border-radius:24px;background:var(--violet);font-size:42px;box-shadow:0 0 40px #7c5cff90}
+.goal h3{margin:0 0 6px;color:var(--cyan);font-size:15px;letter-spacing:2px;text-transform:uppercase}
+.goal p{margin:0;font-size:18px;font-weight:600;line-height:1.6}
+.sub-h{font-family:var(--hd);font-size:24px;margin:55px 0 20px}
+.learn{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card2{padding:26px;border-radius:22px;background:var(--panel);border:1px solid var(--line);transition:.25s}
+.card2:hover{transform:translateY(-6px);border-color:var(--cyan);box-shadow:0 18px 40px #22e4ff1f}
+.card2 .i{font-size:36px;width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#22e4ff30,transparent 70%);border:1px solid #22e4ff40}
+.card2 h3{margin:18px 0 6px;font-size:19px}
+.card2 p{margin:0;color:var(--muted)}
+
+/* Lab */
+.lab{padding:100px 0;background:linear-gradient(180deg,var(--bg),var(--bg2) 20%,var(--bg2) 80%,var(--bg));position:relative}
+.tech{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tech-card{position:relative;overflow:hidden;min-height:240px;padding:28px;border-radius:24px;background:var(--panel);border:1px solid var(--line);transition:.3s}
+.tech-card:before{content:"";position:absolute;inset:auto -40% -60% auto;width:220px;height:220px;border-radius:50%;background:var(--glow,#7c5cff);opacity:.12;filter:blur(30px);transition:.3s}
+.tech-card:hover{border-color:var(--glow,#7c5cff);transform:translateY(-6px)}
+.tech-card:hover:before{opacity:.35}
+.tech-top{display:flex;justify-content:space-between;align-items:flex-start}
+.tech-icon{font-size:54px}
+.tech-n{font-family:var(--hd);font-weight:900;color:#ffffff22;font-size:34px}
+.tech-card h3{font-size:21px;margin:16px 0 6px}
+.tech-card p{color:var(--muted);margin:0 0 16px}
+.formula{display:inline-block;padding:6px 12px;border-radius:10px;background:#ffffff0d;border:1px solid #ffffff1a;font-family:var(--hd);font-weight:800;font-size:14px;color:var(--glow,#7c5cff)}
+
+/* Apply */
+.apply{padding:100px 0}
+.apply-inner{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+.apply-left h2{font-family:var(--hd);font-size:clamp(40px,5vw,60px);line-height:1;margin:22px 0 18px}
+.apply-left h2 span{color:var(--lime)}
+.apply-left p{font-size:18px;color:var(--muted)}
+.perks{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.perks span{padding:9px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:700;font-size:14px}
+.form{position:relative;padding:40px;border-radius:30px;background:linear-gradient(var(--panel),var(--panel)) padding-box,conic-gradient(from var(--a,0deg),var(--violet),var(--cyan),var(--lime),var(--red),var(--violet)) border-box;border:2px solid transparent;text-align:center;box-shadow:0 30px 80px #7c5cff33}
+.form .big{font-size:58px}
+.form h3{font-family:var(--hd);font-size:28px;margin:10px 0}
+.form p{color:var(--muted)}
+button{width:100%;border:0;border-radius:15px;padding:17px;background:linear-gradient(90deg,var(--violet),var(--cyan));color:#fff;font-family:inherit;font-size:16px;font-weight:800;letter-spacing:.5px;margin-top:20px;cursor:pointer;transition:.25s}
+button:hover{box-shadow:0 10px 35px #22e4ff55;transform:translateY(-2px)}
+label{display:block;font-weight:700;margin:17px 0 7px;font-size:14px}
+input,select{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:var(--bg);color:var(--text);outline:none;transition:.2s}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 4px #22e4ff22}
+.check{display:flex;align-items:center;gap:10px;font-weight:600}.check input{width:20px;height:20px;accent-color:var(--lime)}
+.success{display:none;text-align:center;padding:25px;color:var(--lime)}.success div{font-size:55px}
+
+/* Final + footer */
+.final{text-align:center;padding:100px 20px;position:relative;overflow:hidden}
+.final .bolt{font-size:80px;display:inline-block;animation:zap 2.4s infinite}
+@keyframes zap{0%,100%{filter:drop-shadow(0 0 0 transparent)}10%,30%{filter:drop-shadow(0 0 25px var(--lime))}20%{filter:none}}
+.final h2{font-family:var(--hd);font-size:clamp(28px,4vw,44px);margin:16px 0 8px}
+.final p{color:var(--muted);font-size:19px}
+footer{border-top:1px solid var(--line);text-align:center;padding:30px;color:var(--muted)}
+footer .logo{margin:0;color:var(--text)}
+
+/* Modal */
+.modal{display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-backdrop{position:absolute;inset:0;background:#03031099;backdrop-filter:blur(8px)}
+.modal-box{position:relative;z-index:2;width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid #7c5cff66;border-radius:30px;padding:38px;box-shadow:0 30px 90px #000a,0 0 60px #7c5cff33;animation:modalIn .25s ease}
+.close{position:absolute;right:18px;top:16px;width:42px;height:42px;margin:0;padding:0;border-radius:50%;background:#ffffff12;color:var(--text);font-size:28px;line-height:1}
+.close:hover{background:var(--red);box-shadow:none;transform:none}
+.modal-icon{font-size:52px;margin-bottom:8px}
+.modal-box h2{font-family:var(--hd);font-size:30px;margin:16px 0 8px}
+.modal-sub{color:var(--muted)}
+.note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+@keyframes modalIn{from{transform:translateY(25px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+body.modal-open{overflow:hidden}
+
+@media(max-width:900px){
+ nav a{display:none}nav .nav-btn{display:inline-block}
+ .hero-inner{flex-direction:column;text-align:center}.art{width:min(380px,100%)}
+ .btn.ghost{margin-left:0}
+ .cards,.learn,.tech{grid-template-columns:repeat(2,1fr)}
+ .apply-inner{grid-template-columns:1fr;text-align:center}.perks{justify-content:center}
+ .goal{flex-direction:column;text-align:center}
+}
+@media(max-width:560px){
+ .cards,.learn,.tech{grid-template-columns:1fr}
+ .section,.lab,.apply{padding:70px 0}
+ .num{font-size:52px}
+ .form,.modal-box{padding:28px 22px}
+ .chip{width:46px;height:46px;font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+ <div class="wrap">
+  <nav><div class="logo">⚡ ELECTRO<span>MOTION</span></div><a href="#course">Курс</a><a href="#lab">Тәжірибелер</a><a class="nav-btn" href="#apply">Өтініш</a></nav>
+  <div class="hero-inner">
+   <div class="hero-text">
+    <div class="tag">8-СЫНЫП ОҚУШЫЛАРЫНА АРНАЛҒАН ЭЛЕКТИВТІ КУРС</div>
+    <h1>Electro<span>Motion</span></h1>
+    <p class="subtitle">Электр және магнетизмді қозғалыс арқылы тану</p>
+    <p>Көрінбейтін токты көр, магнит өрісін сез, электрді өз қолыңмен қозғалт!</p>
+    <p class="lime">🧲 Ток жүрсе — өріс туады, өріс өзгерсе — ток туады!</p>
+    <a class="btn" href="#apply">КУРСҚА ҚАТЫСУ →</a><a class="btn ghost" href="#lab">Тәжірибелер</a>
+   </div>
+   <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 420 360">
+     <defs>
+      <linearGradient id="n" x1="0" x2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#ff7a8f"/></linearGradient>
+      <linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#5c8dff"/><stop offset="1" stop-color="#3d7bff"/></linearGradient>
+      <radialGradient id="e"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#c6ff3d"/><stop offset="1" stop-color="#c6ff3d00"/></radialGradient>
+     </defs>
+     <!-- field lines: N (left) → S (right) -->
+     <path class="field c3" d="M140 170 C 70 -20, 350 -20, 280 170"/>
+     <path class="field c2" d="M140 172 C 95 40, 325 40, 280 172"/>
+     <path class="field c1" d="M140 174 C 120 95, 300 95, 280 174"/>
+     <path class="field c3" d="M140 190 C 70 380, 350 380, 280 190"/>
+     <path class="field c2" d="M140 188 C 95 320, 325 320, 280 188"/>
+     <path class="field c1" d="M140 186 C 120 265, 300 265, 280 186"/>
+     <!-- magnet -->
+     <rect x="140" y="158" width="70" height="44" rx="10" fill="url(#n)"/>
+     <rect x="210" y="158" width="70" height="44" rx="10" fill="url(#s)"/>
+     <rect x="200" y="158" width="20" height="44" fill="url(#s)"/>
+     <rect x="200" y="158" width="10" height="44" fill="url(#n)"/>
+     <text x="175" y="188" text-anchor="middle" font-family="Montserrat Alternates,Arial" font-weight="900" font-size="22" fill="#fff">N</text>
+     <text x="245" y="188" text-anchor="middle" font-family="Montserrat Alternates,Arial" font-weight="900" font-size="22" fill="#fff">S</text>
+     <!-- electrons -->
+     <g class="orbit"><circle cx="210" cy="30" r="10" fill="url(#e)"/></g>
+     <g class="orbit r"><circle cx="370" cy="180" r="8" fill="url(#e)"/></g>
+    </svg>
+    <div class="chip a">⚡</div><div class="chip b">🔋</div><div class="chip c">💡</div><div class="chip d">🧭</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+ <span>I = U / R</span><span>⚡</span><span>F = BIl</span><span>🧲</span><span>ε = −ΔΦ / Δt</span><span>⚡</span><span>P = UI</span><span>🧲</span><span>Q = I²Rt</span><span>⚡</span><span>Φ = BS</span><span>🧲</span>
+ <span>I = U / R</span><span>⚡</span><span>F = BIl</span><span>🧲</span><span>ε = −ΔΦ / Δt</span><span>⚡</span><span>P = UI</span><span>🧲</span><span>Q = I²Rt</span><span>⚡</span><span>Φ = BS</span><span>🧲</span>
+</div></div>
+
+<section class="cards">
+ <div class="card"><div class="ico">🎓</div><div><small>СЫНЫП</small><b>8-сынып</b></div></div>
+ <div class="card"><div class="ico">⏰</div><div><small>ҰЗАҚТЫҒЫ</small><b>34 сағат</b></div></div>
+ <div class="card"><div class="ico">📅</div><div><small>ЖИІЛІГІ</small><b>Аптасына 1 рет</b></div></div>
+ <div class="card"><div class="ico">👩‍🏫</div><div><small>ЖЕТЕКШІ</small><b>Физика пәні мұғалімі</b></div></div>
+</section>
+
+<section class="section wrap" id="course">
+ <div class="heading"><div class="num">01</div><div><span>БІЗДІҢ КУРС</span><h2>Электрді формуладан емес, қозғалыстан таны!</h2></div></div>
+ <div class="goal"><div class="goal-icon">🧲</div><div><h3>Курстың мақсаты</h3><p>8-сынып оқушыларының электр және магнит құбылыстары туралы ғылыми түсініктерін Embodied Learning технологиясы негізінде дене қозғалысы, қимылдық модельдеу және тәжірибелік-зерттеушілік әрекеттер арқылы қалыптастыру; физикалық заңдылықтарды саналы меңгеруін, кеңістіктік ойлауын және зерттеушілік дағдыларын дамыту; әрбір оқушының жеке ерекшеліктері мен мүмкіндіктерін ескере отырып, оқу үдерісіне тең қатысуына жағдай жасау.</p></div></div>
+ <h3 class="sub-h">Курста сен...</h3>
+ <div class="learn">
+  <div class="card2"><div class="i">👀</div><h3>Бақылайсың</h3><p>Электр және магнит құбылыстарын өз көзіңмен бақылайсың.</p></div>
+  <div class="card2"><div class="i">🔧</div><h3>Құрастырасың</h3><p>Электр тізбегін, электромагнит пен қозғалтқыш модельдерін жинайсың.</p></div>
+  <div class="card2"><div class="i">📊</div><h3>Өлшейсің</h3><p>Ток күшін, кернеуді өлшеп, нәтижелерді талдайсың.</p></div>
+  <div class="card2"><div class="i">🛡️</div><h3>Қауіпсіздікті үйренесің</h3><p>Электр құралдарымен қауіпсіз жұмыс істеуді үйренесің.</p></div>
+ </div>
+</section>
+
+<section class="lab" id="lab">
+ <div class="wrap">
+  <div class="heading"><div class="num">02</div><div><span>ТӘЖІРИБЕ АЛАҢЫ</span><h2>Қозғалыстағы электр әлемі!</h2></div></div>
+  <div class="tech">
+   <div class="tech-card" style="--glow:#ff4d6d"><div class="tech-top"><div class="tech-icon">🧲</div><div class="tech-n">01</div></div><h3>Магнит өрісі</h3><p>Күш сызықтары • Темір үгінділері</p><span class="formula">B</span></div>
+   <div class="tech-card" style="--glow:#c6ff3d"><div class="tech-top"><div class="tech-icon">🔋</div><div class="tech-n">02</div></div><h3>Электр тізбегі</h3><p>Ток күші • Кернеу • Кедергі</p><span class="formula">I = U / R</span></div>
+   <div class="tech-card" style="--glow:#22e4ff"><div class="tech-top"><div class="tech-icon">🌀</div><div class="tech-n">03</div></div><h3>Электромагнит</h3><p>Катушка • Өзекше • Магниттік әсер</p><span class="formula">B ~ N · I</span></div>
+   <div class="tech-card" style="--glow:#7c5cff"><div class="tech-top"><div class="tech-icon">⚙️</div><div class="tech-n">04</div></div><h3>Электр қозғалтқышы</h3><p>Ампер күші • Айналу қозғалысы</p><span class="formula">F = BIl</span></div>
+   <div class="tech-card" style="--glow:#ffd83d"><div class="tech-top"><div class="tech-icon">💡</div><div class="tech-n">05</div></div><h3>Генератор</h3><p>Электромагниттік индукция</p><span class="formula">ε = −ΔΦ / Δt</span></div>
+   <div class="tech-card" style="--glow:#3d7bff"><div class="tech-top"><div class="tech-icon">🧭</div><div class="tech-n">06</div></div><h3>Компас және Жер</h3><p>Жердің магнит өрісі • Бағдарлау</p><span class="formula">N ⇄ S</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="apply" id="apply"><div class="wrap apply-inner">
+ <div class="apply-left">
+  <div class="tag">ҚАБЫЛДАУ: 01.10.2026 – 07.10.2026</div>
+  <h2>Электрді бірге <span>қозғалтайық!</span></h2>
+  <p>Егер сен магниттің құпиясын білгің келсе, өз қолыңмен қозғалтқыш жасағың келсе және тәжірибе жасауды ұнатсаң — бұл курс сен үшін!</p>
+  <div class="perks"><span>🔬 Тәжірибелер</span><span>🛠️ Модельдер</span><span>🎥 Бейнебақылау</span><span>🏆 Жоба</span></div>
+ </div>
+ <div class="form">
+  <div class="big">📝</div>
+  <h3>Курсқа қатысқың келе ме?</h3>
+  <p>Өтінішті бірнеше секундта қалдыр. Төмендегі батырманы басып, өз мәліметтеріңді толтыр.</p>
+  <button type="button" onclick="openApplication()">ӨТІНІШ ҚАЛДЫРУ ⚡</button>
+ </div>
+</div></section>
+
+<div class="modal" id="applicationModal" aria-hidden="true">
+ <div class="modal-backdrop" onclick="closeApplication()"></div>
+ <div class="modal-box">
+  <button class="close" type="button" onclick="closeApplication()" aria-label="Жабу">×</button>
+  <div class="modal-icon">⚡</div>
+  <div class="tag">8-СЫНЫП • 34 САҒАТ</div>
+  <h2>Курсқа өтініш беру</h2>
+  <p class="modal-sub">«ElectroMotion: электр және магнетизмді қозғалыс арқылы тану» элективті курсына қатысу үшін мәліметтеріңізді толтырыңыз.</p>
+  <form id="popupForm" action="https://formspree.io/f/mljnnvdg" method="POST"><input type="hidden" name="_subject" value="Жаңа өтініш — ElectroMotion"><input type="hidden" name="_language" value="kk">
+   <label>Аты-жөніңіз</label>
+   <input id="name" name="name" required placeholder="Мысалы: Айдана Қанатқызы">
+   <label>Сыныбыңыз</label>
+   <select id="className" name="className" required><option value="">Сыныпты таңдаңыз</option><option>8-сынып</option></select>
+   <label>Неліктен қатысқыңыз келеді?</label>
+   <select id="reason" name="reason">
+    <option>Электр және магнетизмді тереңірек түсінгім келеді</option>
+    <option>Физика пәніне қызығамын</option>
+    <option>Тәжірибелер мен модельдер жасағым келеді</option>
+    <option>Физиканы күнделікті өмірмен байланыстырғым келеді</option>
+    <option>Барлығы</option>
+   </select>
+   <label class="check"><input type="checkbox" name="consent" value="Иә, келісемін" required> Курсқа қатысуға келісемін</label>
+   <button type="submit">ӨТІНІШТІ ЖІБЕРУ ⚡</button>
+   <p class="note">Өтініш жіберілгеннен кейін Formspree растау беті ашылады.</p>
+  </form>
+  <div class="success" id="success"><div>🎉</div><h3>Өтініш қабылданды!</h3><p>Рақмет! Сіздің курсқа қатысуға өтінішіңіз қабылданды.</p><button type="button" onclick="closeApplication()">ЖАБУ</button></div>
+ </div>
+</div>
+
+<section class="final"><div class="bolt">⚡</div><h2>Электр көрінбейді, бірақ бәрін қозғалтады.</h2><p>Оны қозғалыс арқылы бірге танимыз!</p><a class="btn" href="#apply">КУРСҚА ҚОСЫЛУ →</a></section>
+<footer><div class="logo">⚡ ELECTRO<span>MOTION</span></div><p>«Электр және магнетизмді қозғалыс арқылы тану» • 8-сынып • 34 сағат</p></footer>
+
+<script>
+const modal=document.getElementById('applicationModal');
+const popupForm=document.getElementById('popupForm');
+const success=document.getElementById('success');
+function openApplication(){modal.classList.add('show');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');}
+function closeApplication(){modal.classList.remove('show');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeApplication();});
+popupForm.addEventListener('submit',function(e){
+  // Formspree receives the form with a normal POST request.
+});
+// Rotating gradient border on the apply card
+const formCard=document.querySelector('.form');let ang=0;
+(function rot(){ang=(ang+0.6)%360;formCard.style.setProperty('--a',ang+'deg');requestAnimationFrame(rot);})();
+</script>
+</body></html>
